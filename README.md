@@ -1,10 +1,10 @@
 # Cartomancy — Politique de confidentialité
 
-Mise à jour le 15 décembre 2026
+Mise à jour le 20 décembre 2026
 
 Application Android `fr.atelier.cartomancie`
 
-Cette politique décrit Cartomancy 0.9.0. Les fonctionnalités et les services utilisés dépendent de la version installée et de votre offre. Le catalogue d’oracles est disponible à partir de la version 0.9.0.
+Les fonctionnalités et les services utilisés dépendent de la version installée et de votre offre. Le catalogue d’oracles est disponible à partir de la version 0.9.0.
 
 ## 1. Éditeur et contact
 
@@ -38,21 +38,33 @@ Pour signaler un problème ou proposer une amélioration, Cartomancy prépare un
 
 ## 3. Publicité et choix de confidentialité
 
-Cartomancy 0.9.0 utilise Unity LevelPlay 9.8.0 pour sélectionner les annonces des réseaux ironSource, Unity Ads et Google AdMob. L’adaptateur AdMob 5.20.0 inclut Google Mobile Ads Next-Gen 1.7.0. Le composant Ad Quality est inclus dans LevelPlay. Des bannières, interstitiels et annonces récompensées volontaires peuvent être proposés selon votre offre.
+Cartomancy utilise Unity LevelPlay pour mettre en concurrence les réseaux publicitaires et sélectionner les annonces. Les réseaux disponibles comprennent ironSource, Unity Ads et Google AdMob. LevelPlay inclut également le composant Ad Quality. Des bannières, interstitiels et annonces récompensées volontaires peuvent être proposés selon votre offre.
 
-Google User Messaging Platform (UMP 4.0.0) vérifie au lancement les exigences de confidentialité et affiche le formulaire applicable. L’ancien accord du dialogue personnalisé n’est pas réutilisé comme accord AdMob. Cartomancy attend que UMP autorise les demandes publicitaires avant de démarrer la médiation. LevelPlay lit les signaux de consentement enregistrés.
+Deux partenaires supplémentaires sont prévus dans les versions compatibles de Cartomancy.
 
-Les services publicitaires peuvent traiter l’adresse IP (permettant d’estimer la localisation approximative), des identifiants techniques/publicitaires, des interactions avec l’application et les annonces, et des diagnostics de fonctionnement. Google indique collecter et partager ces catégories pour la publicité, l’analyse et la prévention de la fraude. Les catégories précises et les pratiques propres à Unity sont décrites dans sa politique.
+- **Liftoff Monetize (Vungle)** est configuré dans LevelPlay. Il peut participer aux enchères dès que la version installée intègre son module publicitaire.
+- **Mintegral (Mobvista)** est en attente de validation. Sa participation aux enchères nécessite aussi son activation dans LevelPlay et une version compatible de Cartomancy.
+
+La présence d’un partenaire dans le formulaire de consentement ne signifie pas qu’il reçoit systématiquement une demande. Lors d’une enchère, un réseau sollicité peut recevoir des données même si son annonce n’est finalement pas affichée.
+
+Google User Messaging Platform (UMP) vérifie au lancement les exigences de confidentialité et affiche le formulaire applicable. L’ancien accord du dialogue personnalisé n’est pas réutilisé comme accord AdMob. Cartomancy attend que UMP autorise les demandes publicitaires avant de démarrer la médiation. LevelPlay lit les signaux de consentement enregistrés.
+
+Selon vos choix, votre région et les réseaux sollicités, les partenaires peuvent traiter votre adresse IP et la localisation approximative qui en découle, l’identifiant publicitaire Android lorsqu’il est disponible, d’autres identifiants techniques, le modèle de l’appareil, la version du système, la langue, des informations sur l’application, les interactions avec les annonces (affichages, clics et visionnages) et des données de diagnostic.
+
+Ces données peuvent servir à sélectionner et diffuser les annonces, à mesurer leurs performances, à limiter les répétitions, à détecter les fraudes et à corriger les erreurs. La personnalisation dépend des choix exprimés et des règles applicables.
 
 Aucune position GPS n’est demandée par Cartomancy. Son code ne transmet pas vos images de cartes, annotations, PDF, vidéos ou voix aux services publicitaires.
 
 Lorsqu’un formulaire est présenté, vous pouvez accepter, refuser ou gérer les choix proposés. Un refus de personnalisation n’exclut pas nécessairement toute annonce ni tout traitement technique : des annonces non personnalisées ou limitées peuvent être autorisées selon vos choix, votre région et les règles du fournisseur. Le refus ne bloque pas les fonctions locales auxquelles votre offre donne accès. Un crédit récompensé n’est accordé qu’après la confirmation d’une annonce éligible effectivement visionnée.
 
-Paramètres > Consentement publicitaire permet de rouvrir les options UMP lorsqu’elles sont requises, ou d’actualiser leur disponibilité. Les choix s’appliquent aux nouvelles demandes. Ils n’effacent pas les données déjà traitées.
+Dans Cartomancy, **Paramètres > Consentement publicitaire** permet de modifier vos choix, y compris de retirer votre consentement, lorsque le formulaire est disponible. Ce menu permet de rouvrir les options UMP lorsqu’elles sont requises, ou d’actualiser leur disponibilité. Les choix s’appliquent aux nouvelles demandes. Ils n’effacent pas les données déjà traitées.
 
 Cartomancy transmet également à LevelPlay le signal de limitation de vente/partage pris en charge par le SDK. Ce signal ne garantit pas l’absence de tout traitement technique.
 
-Informations des fournisseurs :
+### Informations des fournisseurs
+
+- [Liftoff Monetize et Vungle Exchange](https://liftoff.io/privacy-policy/)
+- [Mintegral](https://www.mintegral.com/en/privacy)
 
 https://unity.com/legal/game-player-and-app-user-privacy-policy
 
@@ -70,7 +82,7 @@ Les achats et abonnements proposés dans l’application passent par Google Play
 
 Cartomancy ne reçoit pas votre numéro de carte bancaire. Pour reconnaître et restaurer vos droits, l’application utilise les informations de transaction fournies par Google Play (produit, état d’achat, reçu signé et jeton), en conserve une copie locale et échange avec Google Play pour la vérification et l’acquittement.
 
-Cartomancy 0.9.0 propose un achat définitif Standard et un abonnement Premium selon les offres affichées dans Google Play. Les droits et consommations de quotas sont conservés localement et les achats sont actualisés auprès de Google Play. Un essai éventuel est volontaire et ses modalités de renouvellement sont présentées avant validation. Les éditions 0.6.x sans boutique ne proposent pas ces achats.
+Cartomancy propose un achat définitif Standard, un abonnement Premium et des achats individuels d’oracles selon les offres affichées dans Google Play. Les droits et consommations de quotas sont conservés localement et les achats sont actualisés auprès de Google Play. Un essai éventuel est volontaire et ses modalités de renouvellement sont présentées avant validation. Les éditions 0.6.x sans boutique ne proposent pas ces achats.
 
 Les demandes d’avis et la recherche de mises à jour passent également par Google Play. Vous décidez de publier ou non un avis. Les avis publiés sont visibles sur Google Play selon ses règles.
 
@@ -78,7 +90,7 @@ Les demandes d’avis et la recherche de mises à jour passent également par Go
 
 Vous pouvez consulter le catalogue sans installer de jeu. Cartomancy demande la liste des oracles et, si nécessaire, des aperçus au service de l’éditeur hébergé par Cloudflare (Workers et stockage privé R2). Ces requêtes HTTPS impliquent le traitement de votre adresse IP et de données techniques de connexion, notamment la ressource demandée. Les préférences de filtre par langue et par thème restent sur votre appareil.
 
-Lorsque vous demandez l’installation, la mise à jour ou le nouveau téléchargement d’un oracle inclus dans votre offre, l’application transmet au service l’identifiant de l’oracle et de son édition linguistique, sa révision, l’identifiant du produit Google Play et le jeton d’achat ou d’abonnement correspondant. Si plusieurs droits peuvent s’appliquer, plusieurs justificatifs peuvent être vérifiés. La simple consultation du catalogue ne transmet pas ces jetons au service.
+Lorsque vous demandez l’installation, la mise à jour ou le nouveau téléchargement d’un oracle acheté séparément ou inclus dans votre offre, l’application transmet au service l’identifiant de l’oracle et de son édition linguistique, sa révision, l’identifiant du produit Google Play et le jeton d’achat ou d’abonnement correspondant. Si plusieurs droits peuvent s’appliquer, plusieurs justificatifs peuvent être vérifiés. La simple consultation du catalogue ne transmet pas ces jetons au service.
 
 Le service vérifie le justificatif auprès de Google Play et utilise la réponse, notamment l’état de l’achat et, le cas échéant, la date d’expiration, pour autoriser le téléchargement et prévenir les accès non autorisés. Cette vérification sert à fournir le contenu prévu par votre offre et à protéger les accès. Le jeton n’est pas communiqué aux réseaux publicitaires par le service de catalogue.
 
@@ -100,13 +112,13 @@ Vos contenus locaux restent sur l’appareil jusqu’à leur suppression. Les pr
 
 Les messages d’assistance sont conservés pendant la durée nécessaire au traitement de la demande. Les éléments nécessaires à une obligation légale ou à la gestion d’un litige peuvent être conservés au-delà.
 
-Les fournisseurs fixent leurs durées selon leurs finalités et obligations. L’éditeur ne promet pas leur effacement immédiat lors d’une désinstallation. Unity décrit notamment ses critères de conservation dans sa politique.
+Les fournisseurs fixent leurs durées selon leurs finalités et obligations. L’éditeur ne promet pas leur effacement immédiat lors d’une désinstallation. Consultez les politiques des partenaires indiquées à la section 3 pour connaître leurs critères de conservation.
 
 Unity indique chiffrer en transit les données collectées par LevelPlay. Le stockage privé Android limite l’accès aux fichiers de Cartomancy. Les exports peuvent avoir une protection différente selon leur destination. Aucune mesure ne garantit une sécurité absolue.
 
 ## 7. Destinataires et transferts internationaux
 
-Les traitements publicitaires impliquent Unity/ironSource, Unity Ads, Google AdMob et leurs prestataires ou partenaires concernés. Les paiements impliquent Google Play. Cloudflare héberge le catalogue et Google Play intervient dans la vérification des droits. L’éditeur n’exploite pas de service de synchronisation des jeux ou vidéos.
+Selon la version installée et les réseaux activés et sollicités, les destinataires des données publicitaires peuvent inclure Unity/ironSource, Unity Ads, Google AdMob, Liftoff Monetize (Vungle), Mintegral (Mobvista) et leurs prestataires ou partenaires concernés. Les paiements impliquent Google Play. Cloudflare héberge le catalogue et Google Play intervient dans la vérification des droits. L’éditeur n’exploite pas de service de synchronisation des jeux ou vidéos.
 
 Les fournisseurs peuvent traiter des données hors de votre pays, notamment aux États-Unis ou en Israël. Leurs politiques exposent les garanties applicables, dont les mécanismes de transfert prévus par les règles européennes lorsqu’ils sont nécessaires.
 
@@ -121,6 +133,8 @@ Données Unity/ironSource : suivez les démarches d’accès et de suppression d
 https://unity.com/legal/game-player-and-app-user-privacy-policy
 
 Données Google : utilisez les outils du compte Google et les démarches décrites dans sa politique.
+
+Pour exercer vos droits auprès de Liftoff ou de Mintegral, utilisez les moyens de contact indiqués dans les politiques de [Liftoff](https://liftoff.io/privacy-policy/) et de [Mintegral](https://www.mintegral.com/en/privacy).
 
 Selon les conditions prévues par la loi applicable, vous pouvez demander l’accès, la rectification, l’effacement, la limitation, la portabilité ou vous opposer à certains traitements. Vous pouvez retirer un consentement sans remettre en cause les traitements licitement effectués auparavant. Vous pouvez saisir l’autorité de contrôle compétente, notamment la CNIL en France : https://www.cnil.fr/fr/mes-demarches/les-droits-pour-maitriser-vos-donnees-personnelles
 
