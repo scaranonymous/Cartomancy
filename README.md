@@ -1,6 +1,6 @@
 # Cartomancy — Politique de confidentialité
 
-Mise à jour le 20 décembre 2026
+Mise à jour le 21 décembre 2026
 
 Application Android `fr.atelier.cartomancie`
 
@@ -40,10 +40,10 @@ Pour signaler un problème ou proposer une amélioration, Cartomancy prépare un
 
 Cartomancy utilise Unity LevelPlay pour mettre en concurrence les réseaux publicitaires et sélectionner les annonces. Les réseaux disponibles comprennent ironSource, Unity Ads et Google AdMob. LevelPlay inclut également le composant Ad Quality. Des bannières, interstitiels et annonces récompensées volontaires peuvent être proposés selon votre offre.
 
-Deux partenaires supplémentaires sont prévus dans les versions compatibles de Cartomancy.
+Les versions compatibles intègrent également deux modules publicitaires.
 
 - **Liftoff Monetize (Vungle)** est configuré dans LevelPlay. Il peut participer aux enchères dès que la version installée intègre son module publicitaire.
-- **Mintegral (Mobvista)** est en attente de validation. Sa participation aux enchères nécessite aussi son activation dans LevelPlay et une version compatible de Cartomancy.
+- **Mintegral (Mobvista)** peut participer aux enchères après validation du compte éditeur et activation dans LevelPlay.
 
 La présence d’un partenaire dans le formulaire de consentement ne signifie pas qu’il reçoit systématiquement une demande. Lors d’une enchère, un réseau sollicité peut recevoir des données même si son annonce n’est finalement pas affichée.
 
@@ -86,21 +86,31 @@ Cartomancy propose un achat définitif Standard, un abonnement Premium et des ac
 
 Les demandes d’avis et la recherche de mises à jour passent également par Google Play. Vous décidez de publier ou non un avis. Les avis publiés sont visibles sur Google Play selon ses règles.
 
+### Vérification de Standard et Premium à partir de la version 0.9.2.3
+
+Si Google Play signale un achat Standard ou un abonnement Premium, Cartomancy envoie par HTTPS l’identifiant du produit et le jeton correspondant au service de l’éditeur hébergé par Cloudflare. Ce service interroge Google Play pour confirmer vos droits et prendre en compte les renouvellements, expirations et révocations. Ces vérifications ont lieu en ligne, notamment après un achat, au retour dans l’application et toutes les cinq minutes pendant son utilisation au premier plan, même sans ouvrir le catalogue.
+
+L’application conserve les justificatifs d’achat sur votre appareil sous forme chiffrée, avec une clé protégée par Android Keystore. Après une migration réussie, elle supprime les anciennes copies locales non chiffrées. Hors connexion, les derniers droits enregistrés restent disponibles jusqu’à une nouvelle vérification. Après une réinstallation, une connexion est nécessaire pour restaurer vos achats.
+
 ### Catalogue d’oracles et vérification des droits
 
 Vous pouvez consulter le catalogue sans installer de jeu. Cartomancy demande la liste des oracles et, si nécessaire, des aperçus au service de l’éditeur hébergé par Cloudflare (Workers et stockage privé R2). Ces requêtes HTTPS impliquent le traitement de votre adresse IP et de données techniques de connexion, notamment la ressource demandée. Les préférences de filtre par langue et par thème restent sur votre appareil.
 
-Lorsque vous demandez l’installation, la mise à jour ou le nouveau téléchargement d’un oracle acheté séparément ou inclus dans votre offre, l’application transmet au service l’identifiant de l’oracle et de son édition linguistique, sa révision, l’identifiant du produit Google Play et le jeton d’achat ou d’abonnement correspondant. Si plusieurs droits peuvent s’appliquer, plusieurs justificatifs peuvent être vérifiés. La simple consultation du catalogue ne transmet pas ces jetons au service.
+Lorsque vous demandez l’installation, la mise à jour ou le nouveau téléchargement d’un oracle acheté séparément ou inclus dans votre offre, l’application transmet au service l’identifiant de l’oracle et de son édition linguistique, sa révision, l’identifiant du produit Google Play et le jeton d’achat ou d’abonnement correspondant. Si plusieurs droits peuvent s’appliquer, plusieurs justificatifs peuvent être vérifiés. La consultation de la liste et des aperçus ne nécessite pas de jeton. Les contrôles périodiques de Standard et Premium peuvent se dérouler en parallèle.
 
 Le service vérifie le justificatif auprès de Google Play et utilise la réponse, notamment l’état de l’achat et, le cas échéant, la date d’expiration, pour autoriser le téléchargement et prévenir les accès non autorisés. Cette vérification sert à fournir le contenu prévu par votre offre et à protéger les accès. Le jeton n’est pas communiqué aux réseaux publicitaires par le service de catalogue.
 
-Le service traite la demande en temps réel. Son code ne crée pas de base d’historiques d’achats ou de téléchargements et n’enregistre pas les jetons dans ses journaux. Google et Cloudflare peuvent conserver des données techniques, de sécurité ou de transaction selon leurs fonctions et leurs obligations. [Politique de Cloudflare](https://www.cloudflare.com/privacypolicy/) et [politique de Google](https://policies.google.com/privacy).
+Le service traite les justificatifs en temps réel pour les offres et les oracles. Son code ne crée pas de base d’historiques d’achats ou de téléchargements et n’enregistre pas les jetons dans ses journaux. Google et Cloudflare peuvent conserver des données techniques, de sécurité ou de transaction selon leurs fonctions et leurs obligations. [Politique de Cloudflare](https://www.cloudflare.com/privacypolicy/) et [politique de Google](https://policies.google.com/privacy).
+
+### Sécurité et suivi de la consommation
+
+Le service utilise l’adresse IP de connexion pour limiter la fréquence des requêtes. Pour détecter les abus et les incidents, il enregistre dans Cloudflare Analytics Engine le type d’événement et, le cas échéant, la taille du contenu proposé au téléchargement. Il mesure notamment les consultations, les téléchargements, les appels de vérification, les limitations et les indisponibilités. Ces mesures ne contiennent ni adresse IP, ni jeton d’achat, ni identifiant d’utilisateur ou de produit. [Cloudflare les conserve trois mois](https://developers.cloudflare.com/analytics/analytics-engine/limits/). L’éditeur reçoit des alertes par e-mail lorsque les volumes dépassent les seuils définis.
 
 Les images des oracles du catalogue sont stockées chiffrées sur votre appareil. L’utilisation hors ligne dépend des derniers droits connus. L’accès peut être désactivé lors d’une nouvelle vérification, notamment après expiration ou révocation. Le catalogue ne sauvegarde ni vos jeux personnels, ni vos annotations, ni vos tirages, ni vos vidéos.
 
 ## 5. Finalités et bases des traitements
 
-Les traitements locaux servent à fournir les fonctions que vous utilisez. Les demandes publicitaires sont conditionnées par l’état communiqué par UMP. Les traitements soumis au consentement dépendent des choix recueillis. Les achats disponibles servent à exécuter votre commande et à gérer vos droits. La vérification des droits au catalogue sert à exécuter votre contrat. La protection du service contre les abus relève de l’intérêt légitime de l’éditeur à sécuriser les téléchargements.
+Les traitements locaux servent à fournir les fonctions que vous utilisez. Les demandes publicitaires sont conditionnées par l’état communiqué par UMP. Les traitements soumis au consentement dépendent des choix recueillis. Les achats disponibles servent à exécuter votre commande et à gérer vos droits. La vérification des droits aux offres et aux oracles sert à exécuter votre contrat. La limitation des requêtes et le suivi de la consommation relèvent de l’intérêt légitime de l’éditeur à prévenir les abus et à maintenir le service disponible.
 
 Si vous contactez l’éditeur par e-mail, votre adresse, le contenu de votre message et les pièces que vous choisissez d’envoyer servent à répondre à votre demande, sur la base de l’intérêt légitime à assurer l’assistance ou à traiter l’exercice de vos droits et les obligations applicables. N’envoyez pas de contenu privé ou sensible inutile à la demande.
 
@@ -118,7 +128,7 @@ Unity indique chiffrer en transit les données collectées par LevelPlay. Le sto
 
 ## 7. Destinataires et transferts internationaux
 
-Selon la version installée et les réseaux activés et sollicités, les destinataires des données publicitaires peuvent inclure Unity/ironSource, Unity Ads, Google AdMob, Liftoff Monetize (Vungle), Mintegral (Mobvista) et leurs prestataires ou partenaires concernés. Les paiements impliquent Google Play. Cloudflare héberge le catalogue et Google Play intervient dans la vérification des droits. L’éditeur n’exploite pas de service de synchronisation des jeux ou vidéos.
+Selon la version installée et les réseaux activés et sollicités, les destinataires des données publicitaires peuvent inclure Unity/ironSource, Unity Ads, Google AdMob, Liftoff Monetize (Vungle), Mintegral (Mobvista) et leurs prestataires ou partenaires concernés. Les paiements impliquent Google Play. Cloudflare héberge le catalogue, le service de vérification et les mesures de consommation. Google Play intervient dans la vérification des droits. L’éditeur n’exploite pas de service de synchronisation des jeux ou vidéos.
 
 Les fournisseurs peuvent traiter des données hors de votre pays, notamment aux États-Unis ou en Israël. Leurs politiques exposent les garanties applicables, dont les mécanismes de transfert prévus par les règles européennes lorsqu’ils sont nécessaires.
 
