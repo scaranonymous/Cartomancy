@@ -1,6 +1,6 @@
 # Cartomancy — Politique de confidentialité
 
-Mise à jour le 21 décembre 2026
+Mise à jour le 27 décembre 2026
 
 Application Android `fr.atelier.cartomancie`
 
@@ -94,13 +94,24 @@ L’application conserve les justificatifs d’achat sur votre appareil sous for
 
 ### Catalogue d’oracles et vérification des droits
 
-Vous pouvez consulter le catalogue sans installer de jeu. Cartomancy demande la liste des oracles et, si nécessaire, des aperçus au service de l’éditeur hébergé par Cloudflare (Workers et stockage privé R2). Ces requêtes HTTPS impliquent le traitement de votre adresse IP et de données techniques de connexion, notamment la ressource demandée. Les préférences de filtre par langue et par thème restent sur votre appareil.
+Vous pouvez consulter le catalogue sans installer de jeu. Cartomancy demande la liste des oracles et, si nécessaire, des aperçus au service de l’éditeur hébergé par Cloudflare (Workers et stockage privé R2). Ces requêtes HTTPS impliquent le traitement de votre adresse IP et de données techniques de connexion, notamment la ressource demandée. Les préférences de filtre par langue et par thème ainsi que le choix du tri restent sur votre appareil.
 
 Lorsque vous demandez l’installation, la mise à jour ou le nouveau téléchargement d’un oracle acheté séparément ou inclus dans votre offre, l’application transmet au service l’identifiant de l’oracle et de son édition linguistique, sa révision, l’identifiant du produit Google Play et le jeton d’achat ou d’abonnement correspondant. Si plusieurs droits peuvent s’appliquer, plusieurs justificatifs peuvent être vérifiés. La consultation de la liste et des aperçus ne nécessite pas de jeton. Les contrôles périodiques de Standard et Premium peuvent se dérouler en parallèle.
 
 Le service vérifie le justificatif auprès de Google Play et utilise la réponse, notamment l’état de l’achat et, le cas échéant, la date d’expiration, pour autoriser le téléchargement et prévenir les accès non autorisés. Cette vérification sert à fournir le contenu prévu par votre offre et à protéger les accès. Le jeton n’est pas communiqué aux réseaux publicitaires par le service de catalogue.
 
-Le service traite les justificatifs en temps réel pour les offres et les oracles. Son code ne crée pas de base d’historiques d’achats ou de téléchargements et n’enregistre pas les jetons dans ses journaux. Google et Cloudflare peuvent conserver des données techniques, de sécurité ou de transaction selon leurs fonctions et leurs obligations. [Politique de Cloudflare](https://www.cloudflare.com/privacypolicy/) et [politique de Google](https://policies.google.com/privacy).
+Le service traite les justificatifs en temps réel pour les offres et les oracles. Il ne conserve pas les jetons Google Play dans sa base de statistiques ni dans les journaux de son code. Google et Cloudflare peuvent conserver des données techniques, de sécurité ou de transaction selon leurs fonctions et leurs obligations. [Politique de Cloudflare](https://www.cloudflare.com/privacypolicy/) et [politique de Google](https://policies.google.com/privacy).
+
+### Statistiques du catalogue à partir de la version 0.9.3
+
+Les fiches publiques affichent, pour chaque oracle, deux compteurs communs à toutes ses langues. Ils permettent de comparer et de trier les oracles. Un zéro indique un total nul dans les données disponibles. Un tiret indique une donnée indisponible.
+
+- **Achats individuels.** L’éditeur utilise les rapports de Google Play pour compter les achats payants, en écartant les remboursements intégraux. Il rapproche les commandes et les remboursements sur son ordinateur à l’aide du numéro de commande. Pour son suivi privé, il traite aussi les dates, les produits, le pays d’achat, les devises et les montants. Seuls l’identifiant du produit, le nombre d’achats et la date d’actualisation sont transmis à Cloudflare D1 pour ce compteur. Les rapports peuvent être décalés ou corrigés.
+- **Téléchargements confirmés.** Les installations avec Standard ou Premium sont également comptées. Après vérification du droit, le service crée un reçu signé qui contient une empreinte pseudonyme calculée à partir du jeton Google Play, de l’oracle et de la langue. Chaque édition est ainsi comptée une seule fois pour le même droit, y compris après une réparation. Deux langues installées peuvent compter pour deux téléchargements. Ce nombre ne représente pas des personnes uniques. Les versions antérieures ne transmettent pas ces confirmations.
+
+Après une installation réussie, l’application renvoie le reçu par HTTPS au service de catalogue. En cas d’échec, elle peut réessayer à la prochaine ouverture du catalogue. Le reçu est valable sept jours. Sa copie locale est retirée après confirmation ou rejet définitif. Elle peut rester sur l’appareil au-delà de sa validité si l’application ne se reconnecte pas.
+
+Pour éviter les doublons, Cloudflare D1 conserve l’empreinte pseudonyme, l’identifiant de l’oracle, la langue et le jour de délivrance du reçu. Le tableau de bord privé de l’éditeur consulte les totaux par oracle, langue et jour. Les fiches publiques ne donnent accès ni aux empreintes, ni aux numéros de commande, ni au détail des achats ou des téléchargements par personne.
 
 ### Sécurité et suivi de la consommation
 
@@ -112,6 +123,8 @@ Les images des oracles du catalogue sont stockées chiffrées sur votre appareil
 
 Les traitements locaux servent à fournir les fonctions que vous utilisez. Les demandes publicitaires sont conditionnées par l’état communiqué par UMP. Les traitements soumis au consentement dépendent des choix recueillis. Les achats disponibles servent à exécuter votre commande et à gérer vos droits. La vérification des droits aux offres et aux oracles sert à exécuter votre contrat. La limitation des requêtes et le suivi de la consommation relèvent de l’intérêt légitime de l’éditeur à prévenir les abus et à maintenir le service disponible.
 
+L’éditeur s’appuie sur son intérêt légitime à mesurer l’utilisation du catalogue, à éviter les doubles comptages et à présenter des totaux fiables pour aider au choix des oracles. Vous pouvez vous opposer à ce traitement en utilisant le contact indiqué à la section 8.
+
 Si vous contactez l’éditeur par e-mail, votre adresse, le contenu de votre message et les pièces que vous choisissez d’envoyer servent à répondre à votre demande, sur la base de l’intérêt légitime à assurer l’assistance ou à traiter l’exercice de vos droits et les obligations applicables. N’envoyez pas de contenu privé ou sensible inutile à la demande.
 
 Les bases et finalités propres aux traitements des fournisseurs sont détaillées dans leurs politiques respectives. L’acceptation des CGU ne remplace pas le consentement publicitaire.
@@ -119,6 +132,8 @@ Les bases et finalités propres aux traitements des fournisseurs sont détaillé
 ## 6. Conservation et sécurité
 
 Vos contenus locaux restent sur l’appareil jusqu’à leur suppression. Les préférences et reçus locaux peuvent être effacés avec les données de l’application. Les copies exportées restent à l’emplacement choisi jusqu’à ce que vous les supprimiez vous-même.
+
+Les empreintes de téléchargement sont conservées tant que le suivi de l’oracle nécessite de reconnaître les installations déjà comptées. La base D1 ne prévoit pas d’expiration automatique de ces empreintes. La validité de sept jours concerne uniquement le reçu de confirmation. Effacer l’application ne supprime pas les données déjà enregistrées sur le serveur.
 
 Les messages d’assistance sont conservés pendant la durée nécessaire au traitement de la demande. Les éléments nécessaires à une obligation légale ou à la gestion d’un litige peuvent être conservés au-delà.
 
@@ -128,7 +143,7 @@ Unity indique chiffrer en transit les données collectées par LevelPlay. Le sto
 
 ## 7. Destinataires et transferts internationaux
 
-Selon la version installée et les réseaux activés et sollicités, les destinataires des données publicitaires peuvent inclure Unity/ironSource, Unity Ads, Google AdMob, Liftoff Monetize (Vungle), Mintegral (Mobvista) et leurs prestataires ou partenaires concernés. Les paiements impliquent Google Play. Cloudflare héberge le catalogue, le service de vérification et les mesures de consommation. Google Play intervient dans la vérification des droits. L’éditeur n’exploite pas de service de synchronisation des jeux ou vidéos.
+Selon la version installée et les réseaux activés et sollicités, les destinataires des données publicitaires peuvent inclure Unity/ironSource, Unity Ads, Google AdMob, Liftoff Monetize (Vungle), Mintegral (Mobvista) et leurs prestataires ou partenaires concernés. Les paiements impliquent Google Play. Cloudflare héberge le catalogue, le service de vérification, les statistiques du catalogue et les mesures de consommation. Google Play intervient dans la vérification des droits. L’éditeur n’exploite pas de service de synchronisation des jeux ou vidéos.
 
 Les fournisseurs peuvent traiter des données hors de votre pays, notamment aux États-Unis ou en Israël. Leurs politiques exposent les garanties applicables, dont les mécanismes de transfert prévus par les règles européennes lorsqu’ils sont nécessaires.
 
@@ -136,7 +151,7 @@ Les fournisseurs peuvent traiter des données hors de votre pays, notamment aux 
 
 Contenus sur l’appareil : utilisez les commandes de suppression des cartes, jeux et vidéos, puis supprimez séparément vos copies exportées si nécessaire. L’effacement des données de Cartomancy ou sa désinstallation supprime ses données privées locales. Cela ne résilie pas un abonnement Google Play. Gérez celui-ci dans Google Play.
 
-Données auprès de l’éditeur : écrivez à scaranonymous.prod@gmail.com, avec l’objet « Cartomancy — données personnelles ». Précisez votre demande sans envoyer de mot de passe ni de coordonnées bancaires. L’éditeur peut répondre sur ses propres traitements et vous orienter vers le fournisseur compétent. Il ne détient pas les fichiers restés exclusivement sur votre appareil.
+Données auprès de l’éditeur : écrivez à scaranonymous.prod@gmail.com, avec l’objet « Cartomancy — données personnelles ». Pour une demande relative aux téléchargements, précisez si possible l’oracle, la langue et la date approximative. N’envoyez aucun mot de passe, jeton d’achat ni renseignement bancaire. L’éditeur peut répondre sur ses propres traitements et vous orienter vers le fournisseur compétent. Il ne détient pas les fichiers restés exclusivement sur votre appareil.
 
 Données Unity/ironSource : suivez les démarches d’accès et de suppression de la politique Unity, sections « Privacy Rights » et « Contact Us » :
 
